@@ -40,6 +40,58 @@ print_warning() {
     echo -e "${YELLOW}[!]${NC} $1"
 }
 
+# Check for required tools
+check_dependencies() {
+    local missing_tools=()
+    
+    print_info "Checking for required tools..."
+    
+    # Check for meshtastic CLI
+    if ! command -v meshtastic &> /dev/null; then
+        missing_tools+=("meshtastic")
+    else
+        print_success "meshtastic CLI found"
+    fi
+    
+    # Check for Python (required for meshtastic)
+    if ! command -v python3 &> /dev/null; then
+        missing_tools+=("python3")
+    fi
+    
+    # If there are missing tools, provide installation instructions
+    if [ ${#missing_tools[@]} -gt 0 ]; then
+        echo ""
+        print_error "Missing required tools: ${missing_tools[*]}"
+        echo ""
+        print_info "Installation instructions:"
+        echo ""
+        
+        for tool in "${missing_tools[@]}"; do
+            case $tool in
+                meshtastic)
+                    echo "  📦 Meshtastic CLI:"
+                    echo "     pip install meshtastic"
+                    echo "     or"
+                    echo "     pipx install meshtastic"
+                    echo ""
+                    ;;
+                python3)
+                    echo "  🐍 Python 3:"
+                    echo "     macOS: brew install python3"
+                    echo "     or download from: https://www.python.org/downloads/"
+                    echo ""
+                    ;;
+            esac
+        done
+        
+        print_info "After installing, please run this script again."
+        exit 1
+    fi
+    
+    print_success "All required tools are installed"
+    echo ""
+}
+
 # Check if firmware file exists
 check_firmware() {
     if [ ! -f "$FIRMWARE_FILE" ]; then
@@ -189,6 +241,9 @@ main() {
     print_info "SecKC Device Firmware Flash and Configuration"
     print_info "=============================================="
     echo ""
+    
+    # Check for required dependencies
+    check_dependencies
     
     # Parse arguments
     SKIP_FLASH=false
