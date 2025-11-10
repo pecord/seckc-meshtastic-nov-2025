@@ -20,9 +20,6 @@ config:
     channelNum: 20
     usePreset: true
   
-  device:
-    nodeInfoBroadcastSecs: 10800
-  
 module_config:
   mqtt:
     enabled: true
