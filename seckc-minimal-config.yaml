@@ -1,0 +1,34 @@
+# Minimal Meshtastic Configuration for SecKC Contest Devices
+# This file contains only the essential settings needed for SecKC devices
+# 
+# Usage: meshtastic --configure seckc-minimal-config.yaml
+#
+# This will configure:
+# - Primary channel (0): LongFast preset
+# - Secondary channel (1): SecKC (encrypted)
+# - Secondary channel (2): SecKC-Test (encrypted)
+# - LoRa region: US
+# - MQTT: msh/US/SecKC
+
+# Channel configuration URL with all three channels
+# This URL encodes: LongFast (primary) + SecKC (secondary) + SecKC-Test (secondary)
+channel_url: https://meshtastic.org/e/#ChESAQEaCExvbmdGYXN0OgIIDQopEiCCbFFmuZ8Fu5cxGcxFcNWRdKtaL46XzF7uUJ00_tjwvBoFU2VjS0MKLhIgE9M0-GqAIFGJQs7An0Rud0TLxS_gte9MFF7QpLDIJQQaClNlY0tDLVRlc3QSDAgBOAFIAVAeWBRoAQ
+
+config:
+  lora:
+    region: US
+    channelNum: 20
+    usePreset: true
+  
+  device:
+    nodeInfoBroadcastSecs: 10800
+  
+module_config:
+  mqtt:
+    enabled: true
+    address: mqtt.meshtastic.org
+    encryptionEnabled: true
+    root: msh/US/SecKC
+
+# Note: Device owner names will need to be set separately based on device ID
+# Use: meshtastic --set-owner "SecKC Contest XXXX" --set-owner-short "XXXX"
